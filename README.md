@@ -98,7 +98,7 @@ python manage.py migrate && python manage.py load_naija_geo && python manage.py 
 pip install -e ".[test]" && pytest
 ```
 
-The tests check every state's LGA count against INEC's published figures, that the import is idempotent, that names are clean, the endpoints, and form validation. They pass on Django 4.2 and 6.1.
+The tests check every state's LGA count against INEC's published figures, that the import is idempotent, that names are clean, the endpoints, and form validation. They pass on Django 4.2, 5.2, 6.0 and 6.1.
 
 To rebuild the dataset from source, run `tools/clean_data.py` (see `NOTICE`).
 
