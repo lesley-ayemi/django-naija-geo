@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-naija-geo"
+version = "0.1.0"
+description = "All 37 Nigerian states, 774 LGAs and 8,809 wards for Django, with dependency-free chained dropdowns."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Lesley Ayemi", email = "leeayemi@gmail.com" }]
+requires-python = ">=3.10"
+dependencies = ["Django>=4.2"]
+keywords = ["django", "nigeria", "lga", "states", "wards", "inec", "address", "dropdown"]
+classifiers = [
+  "Framework :: Django",
+  "Framework :: Django :: 4.2",
+  "Framework :: Django :: 5.2",
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Developers",
+]
+
+[project.urls]
+Homepage = "https://github.com/lesley-ayemi/django-naija-geo"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-django>=4.8"]
+
+[tool.setuptools.packages.find]
+include = ["naija_geo*"]
+
+[tool.setuptools.package-data]
+naija_geo = ["data/*.json", "static/naija_geo/*.js"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+pythonpath = ["."]
