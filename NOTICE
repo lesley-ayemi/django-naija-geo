@@ -1,0 +1,11 @@
+Data sources bundled in naija_geo/data/nigeria.json:
+
+- States, LGAs and wards: Independent National Electoral Commission (INEC),
+  https://cvr.inecnigeria.org/pu, as compiled by the nigeria-inec-geo npm package
+  (MIT, https://github.com/saidiadegoke/nigeria-inec-geo), scraped 2026-08-10.
+- LGA coordinates and geopolitical zones: nigeria-lga-data npm package
+  (MIT, https://github.com/judekangan-glitch/nigeria-lga-data).
+- State capitals: nigeria-state-lga-data npm package
+  (MIT, https://github.com/CodeLeom/nigeria-state-city-lga).
+
+Names were normalised (title case, tidied hyphens) by tools/clean_data.py.
