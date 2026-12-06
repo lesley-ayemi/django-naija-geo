@@ -1,5 +1,6 @@
 import pytest
 from django.core.management import call_command
+from django.utils.html import escape
 
 from naija_geo.forms import ChainedLocationMixin, LocationForm
 from naija_geo.loader import read_dataset
@@ -97,6 +98,22 @@ def test_unbound_form_widgets_are_chained(geo):
     assert 'data-naija-parent="id_lga"' in html
     assert 'data-naija-url="/naija-geo/lgas/"' in html
     assert "naija_geo/chained.js" in str(LocationForm().media)
+
+
+def test_server_rendered_options_match_json_labels(client, geo, django_assert_max_num_queries):
+    lga = LGA.objects.get(state__name="Kano", name="Kano Municipal")
+    form = LocationForm(data={"state": lga.state_id, "lga": lga.pk, "ward": ""})
+
+    # A fixed handful of queries (the three lists plus resolving the bound values),
+    # not one per option: Kano alone has 44 LGAs.
+    with django_assert_max_num_queries(5):
+        html = str(form["lga"]) + str(form["ward"]) + str(form["state"])
+
+    api_lgas = client.get("/naija-geo/lgas/", {"state": lga.state_id}).json()["results"]
+    api_wards = client.get("/naija-geo/wards/", {"lga": lga.pk}).json()["results"]
+    for row in api_lgas + api_wards:
+        assert f'value="{row["id"]}">{escape(row["name"])}</option>' in html.replace(" selected", "")
+    assert "Kano Municipal, Kano" not in html
 
 
 def test_modelform_with_abstract_address(geo):

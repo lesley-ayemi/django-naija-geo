@@ -5,6 +5,10 @@ from .models import LGA, State, Ward
 from .widgets import ChainedSelect
 
 
+def _name(obj):
+    return obj.name
+
+
 class ChainedLocationMixin:
     """Link a form's state -> LGA -> ward fields.
 
@@ -23,18 +27,25 @@ class ChainedLocationMixin:
         names = {role: n for role, n in self.naija_geo_fields.items() if n in self.fields}
         state_name, lga_name, ward_name = names.get("state"), names.get("lga"), names.get("ward")
 
+        # Option labels are the bare name, matching what the JSON endpoints return, so a
+        # list rendered on the server reads the same as one reloaded by chained.js. It
+        # also avoids a query per option from LGA/Ward __str__ looking up the parent.
         if state_name:
-            self.fields[state_name].queryset = State.objects.all()
+            field = self.fields[state_name]
+            field.queryset = State.objects.all()
+            field.label_from_instance = _name
         if lga_name:
             state_id = self._naija_value(state_name) if state_name else None
             field = self.fields[lga_name]
             field.queryset = LGA.objects.filter(state_id=state_id) if state_id else LGA.objects.none()
+            field.label_from_instance = _name
             if state_name:
                 self._naija_widget(lga_name, "naija_geo:lgas", "state", state_name)
         if ward_name:
             lga_id = self._naija_value(lga_name) if lga_name else None
             field = self.fields[ward_name]
             field.queryset = Ward.objects.filter(lga_id=lga_id) if lga_id else Ward.objects.none()
+            field.label_from_instance = _name
             if lga_name:
                 self._naija_widget(ward_name, "naija_geo:wards", "lga", lga_name)
 
