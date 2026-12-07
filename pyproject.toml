@@ -36,6 +36,7 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/lesley-ayemi/django-naija-geo"
+Changelog = "https://github.com/lesley-ayemi/django-naija-geo/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 test = ["pytest>=8", "pytest-django>=4.8"]
