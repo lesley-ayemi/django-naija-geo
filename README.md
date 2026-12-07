@@ -1,5 +1,8 @@
 # django-naija-geo
 
+[![Tests](https://github.com/lesley-ayemi/django-naija-geo/actions/workflows/tests.yml/badge.svg)](https://github.com/lesley-ayemi/django-naija-geo/actions/workflows/tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/django-naija-geo)](https://pypi.org/project/django-naija-geo/)
+
 All of Nigeria's **37 states, 774 LGAs and 8,809 wards** for Django, using INEC's official codes, with chained dropdowns that need no jQuery.
 
 General packages like `django-cities-light` only list cities above a population threshold and have no LGA level. That makes them a poor fit for Nigerian addresses: Delta, for example, has 25 LGAs but only about 14 "cities". This package uses the administrative levels Nigerians actually use.
